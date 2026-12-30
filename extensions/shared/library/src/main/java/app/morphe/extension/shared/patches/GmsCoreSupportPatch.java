@@ -43,10 +43,13 @@ public class GmsCoreSupportPatch {
         return OFFICIAL_PHOTOS_CERT_SHA1;
     }
 
-    private static final String GMS_CORE_PACKAGE_NAME
-            = getGmsCoreVendorGroupId() + ".android.gms";
+    /**
+     * Account type that MicroG registers, and the prefix of its package name.
+     */
+    public static final String GMS_CORE_VENDOR = getGmsCoreVendorGroupId();
+    public static final String GMS_CORE_PACKAGE_NAME = GMS_CORE_VENDOR + ".android.gms";
     private static final Uri GMS_CORE_PROVIDER
-            = Uri.parse("content://" + getGmsCoreVendorGroupId() + ".android.gsf.gservices/prefix");
+            = Uri.parse("content://" + GMS_CORE_VENDOR + ".android.gsf.gservices/prefix");
     private static final String DONT_KILL_MY_APP_URL
             = "https://dontkillmyapp.com/";
     private static final Route DONT_KILL_MY_APP_MANUFACTURER_API
@@ -133,7 +136,7 @@ public class GmsCoreSupportPatch {
                 manager.getPackageInfo(GMS_CORE_PACKAGE_NAME, PackageManager.GET_ACTIVITIES);
             } catch (PackageManager.NameNotFoundException exception) {
                 Logger.printInfo(() -> "GmsCore was not found");
-                Utils.showToastLong(str("gms_core_toast_not_installed_message"));
+                Utils.showToastLong("Install MicroG 8.0 or later, then open the app again");
                 open(getGmsCoreDownload());
                 return;
             }
@@ -233,14 +236,14 @@ public class GmsCoreSupportPatch {
     }
 
     private static String getGmsCoreDownload() {
-        return switch (getGmsCoreVendorGroupId()) {
-            case "app.revanced" -> "https://morphe.software/microg";
-            default -> getGmsCoreVendorGroupId() + ".android.gms";
+        return switch (GMS_CORE_VENDOR) {
+            case "app.morphe" -> "https://morphe.software/microg";
+            default -> GMS_CORE_PACKAGE_NAME;
         };
     }
 
     private static String getGmsCoreVendorGroupId() {
-        return "app.revanced"; // Modified during patching.
+        return "app.morphe"; // Modified during patching.
     }
 
     // ─────────────────────────────────────────────────────────────────────────

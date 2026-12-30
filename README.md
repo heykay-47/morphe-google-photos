@@ -114,6 +114,7 @@ Switching the backup profile to **Original device (Disabled)** restores your phy
 * **Optional AI / ML Model Seeder (`Auto-download AI models`):** Off by default to respect stock on-demand MDD behavior. When enabled, seeds **Gemini Nano**, **Magic Eraser**, and editing assets with low-tier GPU CPU fallback—or use `bypass-auto-download` for manual seeding inside **Morphe Settings**.
 
 ### 🌐 Universal GmsCore / MicroG Integration
+* **Requires MicroG 8.0 or later:** Install [MicroG](https://github.com/MorpheApp/MicroG-RE/releases/latest) (`app.morphe.android.gms`). MicroG 7 uses the old package name `app.revanced.android.gms`, which this fork no longer looks for.
 * **Non-Root Operation:** Runs without proprietary Google Play Services using configurable package names (`app.morphe.android.apps.photos`, official package, or clone variant).
 * **Push, Auth & Dynamic Links:** Spoofs Chime/GNP protobuf application IDs and FIS headers, restores `photos.app.goo.gl` HTTPS redirect resolution, disables Play Store updates when keeping the official package name, and synchronizes high-res account avatars.
 

@@ -17,6 +17,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
 import app.morphe.extension.shared.diagnostics.SafeLog;
+import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import android.widget.Toast;
 
 import java.io.BufferedReader;
@@ -270,7 +271,7 @@ public final class SessionLogManager {
     private static String checkGmsCoreStatus() {
         if (sContext == null) return "Context not available";
         PackageManager pm = sContext.getPackageManager();
-        String[] packages = {"app.revanced.android.gms", "com.google.android.gms", "org.microg.gms.core"};
+        String[] packages = {GmsCoreSupportPatch.GMS_CORE_PACKAGE_NAME, "app.revanced.android.gms", "com.google.android.gms", "org.microg.gms.core"};
         for (String pkg : packages) {
             try {
                 PackageInfo pi = pm.getPackageInfo(pkg, 0);

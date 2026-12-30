@@ -54,9 +54,9 @@ internal const val EXTENSION_CLASS_DESCRIPTOR =
     "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
 
 /**
- * Old vendor id for maximum backwards compatibility.
+ * Package name prefix of MicroG 8.0 and later. Older versions use "app.revanced".
  */
-internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
+internal const val GMS_CORE_VENDOR_GROUP_ID = "app.morphe"
 
 object PackageNameConfig {
     /**
@@ -804,13 +804,6 @@ fun gmsCoreSupportResourcePatch(
                 applicationNode.adoptChild("meta-data") {
                     setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.android.gms.SPOOFED_PACKAGE_SIGNATURE")
                     setAttribute("android:value", spoofedPackageSignature)
-                }
-
-                // GmsCore presence detection in extension.
-                applicationNode.adoptChild("meta-data") {
-                    // TODO: The name of this metadata should be dynamic.
-                    setAttribute("android:name", "app.revanced.MICROG_PACKAGE_NAME")
-                    setAttribute("android:value", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
                 }
 
                 // Add REQUEST_INSTALL_PACKAGES permission for in-app updates

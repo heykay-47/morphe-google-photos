@@ -1,6 +1,7 @@
 package app.morphe.extension.shared.patches.map;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.patches.GmsCoreSupportPatch.GMS_CORE_PACKAGE_NAME;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -21,8 +22,6 @@ import app.morphe.extension.shared.diagnostics.SafeLog;
 
 @SuppressWarnings("unused")
 public class PhotosMapHelper {
-    private static final String GMS_CORE_PACKAGE_NAME = "app.revanced.android.gms";
-
     private static volatile Boolean sMapStyleAvailable = null;
 
     private static volatile Object sAttachedMapObj;
