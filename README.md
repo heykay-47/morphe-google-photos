@@ -26,10 +26,10 @@
 <details>
 <summary><b>🔍 View All Target Versions</b></summary>
 
-* `8.3.0.1032258758` *(Recommended Stable)*
+* `8.3.0.1032258758` *(Stable)*
 * `8.3.0.1034681970` *(Experimental)*
 * `8.3.0.1035852144` *(Experimental)*
-* `8.4.0.1038368332` *(Experimental Latest)*
+* `8.4.0.1038368332` *(Recommended Stable)*
 
 </details>
 

@@ -14,10 +14,7 @@ internal object AppCompatibilities {
         formFactor = FormFactor.MOBILE,
         appIconColor = 0xFC3F3C,
         targets = listOf(
-            AppTarget(
-                version = "8.4.0.1038368332",
-                isExperimental = true,
-            ),
+            AppTarget("8.4.0.1038368332"),
             AppTarget(
                 version = "8.3.0.1035852144",
                 isExperimental = true,
